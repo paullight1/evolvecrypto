@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Crypto quote desk</title><link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script></head>
+<body><header><strong id="brand">Crypto quote desk</strong><span>Sandbox</span></header>
+<main><section><h1>Quote desk</h1><p>Compare crypto amounts using fixed demo prices. No wallet connection or funds required.</p>
+<div class="panel"><form id="quote"><div class="grid">
+<label>Sell asset<select name="from" required></select></label>
+<label>Receive asset<select name="to" required></select></label></div>
+<label>Amount to sell<input name="amount" value="0.25" inputmode="decimal" required maxlength="17" autocomplete="off"></label>
+<button type="submit" disabled>Calculate quote</button></form>
+<div id="result" role="status" aria-live="polite"></div></div></section>
+<aside><h2>Reference prices</h2><p>Fixed USD prices for this demo.</p><dl id="prices"></dl></aside>
+</main></body></html>

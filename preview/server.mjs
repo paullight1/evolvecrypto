@@ -1,3 +1,4 @@
+import { partnerStyle } from './brand.mjs';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
@@ -8,6 +9,7 @@ export function createPreview(env = process.env) {
   const palettes = { jade: '#0b674d', indigo: '#414ea1', plum: '#813e6c' };
   const theme = env.BRAND_THEME ?? 'jade';
   if (!name || [...name].length > 40 || !Object.hasOwn(palettes, theme)) throw Error('Set a name of 1–40 characters and a supported BRAND_THEME.');
+  const { accent, logo } = partnerStyle(env, palettes[theme]);
   const files = new Map([['/', ['index.html', 'text/html']], ['/app.js', ['app.js', 'text/javascript']], ['/style.css', ['style.css', 'text/css']]]);
   return createServer(async (req, res) => {
     let path;
@@ -20,7 +22,10 @@ export function createPreview(env = process.env) {
       res.end(JSON.stringify(data));
     };
     if (req.method !== 'GET') return json(405, { error: 'Use GET.' });
-    if (path.pathname === '/api/market') return json(200, { name, accent: palettes[theme], assets });
+    if (req.url === '/brand-logo.png' && logo) {
+      res.writeHead(200, { 'Content-Type': 'image/png' }).end(logo); return;
+    }
+    if (path.pathname === '/api/market') return json(200, { name, accent, hasLogo: Boolean(logo), assets });
     if (path.pathname === '/api/quote') {
       try { return json(200, quote(...['from','to','amount'].map(key => path.searchParams.get(key) ?? ''))); }
       catch (error) { return json(400, { error: error.message }); }

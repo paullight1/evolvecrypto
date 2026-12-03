@@ -13,6 +13,8 @@ node --test preview/market.test.mjs
 
 The default name is EvolveCrypto. Select the jade, indigo or plum theme. Set `HOST` and `PORT` to change the listener. The browser reads the public identity and reference prices from `GET /api/market`. `GET /api/quote?from=BTC&to=ETH&amount=0.25` calculates an estimate. The preview requires no provider account or dependency installation.
 
+Set `BRAND_LOGO_FILE` to a local PNG up to 64 KiB and `BRAND_ACCENT` to a six-digit hex colour to use a partner's own logo and palette. The server checks the colour for 4.5:1 contrast against white. Restart the server to apply changes.
+
 ## Exchange candidates
 
 The five independent upstream source trees are checked into `projects/`. Each has its own integrations and licence terms.

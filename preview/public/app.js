@@ -34,6 +34,11 @@ form.addEventListener('submit', async event => {
 async function load() {
   try {
     const market = await get('/api/market');
+    if (market.hasLogo) {
+      const logo = document.getElementById('brand-logo');
+      logo.src = '/brand-logo.png';
+      logo.hidden = false;
+    }
     document.querySelector('#brand').textContent = market.name;
     document.title = market.name + ' · Quote desk';
     document.documentElement.style.setProperty('--accent', market.accent);

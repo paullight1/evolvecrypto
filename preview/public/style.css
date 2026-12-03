@@ -23,3 +23,6 @@ button:disabled { opacity:.65; cursor:wait; }
 dl div { display:flex; gap:10px; justify-content:space-between; padding:12px 0; border-bottom:1px solid #e1e8e4; }
 dd { margin:0; font-variant-numeric:tabular-nums; }
 @media(max-width:680px) { main { grid-template-columns:1fr; } }
+
+.identity { display:flex; align-items:center; gap:10px; min-width:0; }
+#brand-logo { width:36px; height:36px; object-fit:contain; flex:none; }
